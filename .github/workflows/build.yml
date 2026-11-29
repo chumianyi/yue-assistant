@@ -10,6 +10,10 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+# Release 发布需要 contents: write 权限
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -101,10 +105,16 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace --no-daemon
 
-      # ---------- 上传产物 ----------
-      - name: Upload Debug APK
-        uses: actions/upload-artifact@v4
+      # ---------- 上传产物到 GitHub Release（不占 Actions Artifact 配额）----------
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: YueAssistant-debug
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          tag_name: yue-assistant-latest
+          name: YUE 助理 · 最新构建
+          body: |
+            YUE 助理 Android APK（内置开源 sherpa-onnx TTS/ASR 模型，纯离线语音）。
+            最低 Android 12，2GB 运存可运行。
+          files: app/build/outputs/apk/debug/*.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
