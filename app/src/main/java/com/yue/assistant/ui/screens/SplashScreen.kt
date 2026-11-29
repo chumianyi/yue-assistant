@@ -1,4 +1,6 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas

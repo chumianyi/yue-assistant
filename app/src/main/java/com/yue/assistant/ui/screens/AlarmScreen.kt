@@ -1,4 +1,5 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.ui.Alignment
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

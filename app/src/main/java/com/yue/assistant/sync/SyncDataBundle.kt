@@ -96,7 +96,7 @@ class SyncDataBundle @javax.inject.Inject constructor() {
             val bundle = gson.fromJson(json, BundleData::class.java) ?: return ImportReport(0, 1, "解析失败")
             var success = 0
             var fail = 0
-            fun <T> applyImport(items: List<T>, insert: (T) -> Unit) {
+            suspend fun <T> applyImport(items: List<T>, insert: suspend (T) -> Unit) {
                 items.forEach { runCatching { insert(it); success++ }.onFailure { fail++ } }
             }
             applyImport(bundle.agents) { db.agentDao().insert(it) }

@@ -24,6 +24,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # Chaquopy 要求构建机 Python 大版本与 app 配置(3.11)一致
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       # ubuntu-latest runner 已预装 Android SDK（含 platforms/android-34、
       # build-tools 34.0.0、platform-tools），无需 setup-android action。
       # 该 action 在新 runner 上执行已废弃的 `sdkmanager tools` 会失败。
@@ -92,23 +98,13 @@ jobs:
           echo "All bundled offline speech models present."
 
       # ---------- 编译 APK ----------
-      - name: Build Debug APK (arm64-v8a)
-        run: ./gradlew assembleArm64-v8aDebug --stacktrace --no-daemon
-
-      - name: Build Universal Debug APK
-        run: ./gradlew assembleUniversalDebug --stacktrace --no-daemon
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace --no-daemon
 
       # ---------- 上传产物 ----------
-      - name: Upload arm64-v8a APK
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: YueAssistant-arm64-v8a-debug
-          path: app/build/outputs/apk/arm64-v8a/debug/*.apk
-          if-no-files-found: error
-
-      - name: Upload universal APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: YueAssistant-universal-debug
-          path: app/build/outputs/apk/universal/debug/*.apk
+          name: YueAssistant-debug
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

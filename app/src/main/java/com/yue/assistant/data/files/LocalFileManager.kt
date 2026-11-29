@@ -61,7 +61,7 @@ class LocalFileManager(private val context: Context) {
 
     fun move(src: File, dst: File): Boolean {
         if (!isUnderRoot(src) || !isUnderRoot(dst)) return false
-        return try { src.renameTo(dst) || (src.copyTo(dst, overwrite = true) && src.deleteRecursively()) } catch (e: Exception) { false }
+        return try { src.renameTo(dst) || try { src.copyTo(dst, overwrite = true); src.deleteRecursively() } catch (e: Exception) { false } } catch (e: Exception) { false }
     }
 
     fun listFiles(dir: File): List<File> {

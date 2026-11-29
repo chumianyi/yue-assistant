@@ -29,7 +29,7 @@ class WifiDirectSync @Inject constructor(
     private val syncManager: SyncManager,
     private val logger: AppLogger
 ) {
-    private val manager: WifiP2pManager? = context.getSystemService(Context.WIFI_P2P_SERVICE)
+    private val manager: WifiP2pManager? = context.getSystemService(WifiP2pManager::class.java)
     private var channel: WifiP2pManager.Channel? = manager?.initialize(context, context.mainLooper, null)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var serverJob: Job? = null

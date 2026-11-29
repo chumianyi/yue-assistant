@@ -1,4 +1,8 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.yue.assistant.ui.components.NeoButton
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,7 +17,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
-import com.yue.assistant.capability.NfcSyncChannel
+import com.yue.assistant.sync.NfcSyncChannel
 import com.yue.assistant.core.Constants
 import com.yue.assistant.data.repository.MiscRepository
 import com.yue.assistant.sync.BluetoothSyncChannel
@@ -85,7 +89,7 @@ fun SyncScreen(navController: NavController, vm: SyncViewModel = hiltViewModel()
                 is SyncManager.SyncProgress.Running -> {
                     Spacer(Modifier.height(16.dp))
                     Text("同步进度：${(p.percent * 100).toInt()}% · ${p.item}", style = MaterialTheme.typography.bodyMedium, color = NeoColors.Primary)
-                    LinearProgressIndicator(progress = { p.percent }, Modifier.fillMaxWidth().padding(top = 8.dp))
+                    LinearProgressIndicator(progress = p.percent, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
                 }
                 else -> {}
             }

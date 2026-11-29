@@ -1,5 +1,6 @@
 package com.yue.assistant.ui.components
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import com.yue.assistant.agent.PermissionGuard

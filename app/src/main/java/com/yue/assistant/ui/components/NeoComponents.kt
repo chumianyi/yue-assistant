@@ -1,11 +1,13 @@
 package com.yue.assistant.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,7 +52,7 @@ fun NeoButton(
             .shadow(if (enabled) 6.dp else 2.dp, RoundedCornerShape(NeoRadius.Medium))
             .clip(RoundedCornerShape(NeoRadius.Medium))
             .background(if (enabled) containerColor else containerColor.copy(alpha = 0.5f))
-            .clickable(interaction, rippleEffect()) { if (enabled) onClick() }
+            .clickable(interaction = interaction, indication = null) { if (enabled) onClick() }
             .padding(horizontal = 20.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -80,7 +82,7 @@ fun NeoIconButton(
             .shadow(5.dp, CircleShape)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
-            .clickable(interaction, rippleEffect()) { onClick() },
+            .clickable(interaction = interaction, indication = null) { onClick() },
         contentAlignment = Alignment.Center
     ) { Icon(icon, description, tint = tint, modifier = Modifier.size(22.dp)) }
 }
@@ -93,13 +95,13 @@ fun NeoCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val pressed by onClick?.let { interaction.collectIsPressedAsState() } ?: remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(if (pressed) 0.98f else 1f, spring(Spring.DampingRatioMediumBouncy))
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (onClick != null && pressed) 0.98f else 1f, spring(Spring.DampingRatioMediumBouncy))
     Column(
         modifier = modifier
             .scale(scale)
             .neoRaised()
-            .then(if (onClick != null) Modifier.clickable(interaction, rippleEffect()) { onClick() } else Modifier)
+            .then(if (onClick != null) Modifier.clickable(interaction = interaction, indication = null) { onClick() } else Modifier)
             .padding(16.dp),
         content = content
     )
@@ -121,7 +123,7 @@ fun NeoSwitch(
             .clip(RoundedCornerShape(14.dp))
             .background(trackColor)
             .border(1.dp, NeoColors.DarkShadow.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
-            .clickable(interaction, rippleEffect()) { onCheckedChange(!checked) }
+            .clickable(interaction = interaction, indication = null) { onCheckedChange(!checked) }
             .padding(2.dp),
         contentAlignment = Alignment.CenterStart
     ) {
@@ -215,8 +217,8 @@ fun NeoListItem(
     icon: ImageVector? = null,
     title: String,
     subtitle: String? = null,
-    trailing: @Composable (() -> Unit)? = null,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    trailing: @Composable (() -> Unit)? = null
 ) {
     Row(
         modifier = Modifier

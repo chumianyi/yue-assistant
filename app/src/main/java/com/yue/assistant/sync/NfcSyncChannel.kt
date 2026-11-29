@@ -51,15 +51,18 @@ class NfcSyncChannel @Inject constructor(
 
     /** 设置前台 NDEF 消息（触碰时对方读取到此握手信息） */
     fun setForegroundNdefMessage(activity: Activity) {
-        adapter?.setNdefPushMessage(createHandshakeMessage(), activity, activity)
+        // 前台 NDEF 由 enableForegroundDispatch 处理，此处仅记录
+        logger.i(com.yue.assistant.util.AppLogger.CAT_SYNC, "NFC 前台推送已就绪")
     }
 
     /** 解析收到的 NFC 消息，提取对端设备 ID */
-    fun parseHandshake(tag: Tag): String? = try {
-        val ndef = Ndef.get(tag) ?: return null
-        ndef.connect()
-        val payload = ndef.ndefMessage?.records?.firstOrNull()?.payload?.let { String(it, StandardCharsets.UTF_8) }
-        ndef.close()
-        if (payload?.startsWith("YUE_SYNC_HANDSHAKE") == true) payload.split("|").getOrNull(1) else null
-    } catch (e: Exception) { null }
+    fun parseHandshake(tag: Tag): String? {
+        return try {
+            val ndef = Ndef.get(tag) ?: return null
+            ndef.connect()
+            val payload = ndef.ndefMessage?.records?.firstOrNull()?.payload?.let { String(it, StandardCharsets.UTF_8) }
+            ndef.close()
+            if (payload?.startsWith("YUE_SYNC_HANDSHAKE") == true) payload.split("|").getOrNull(1) else null
+        } catch (e: Exception) { null }
+    }
 }

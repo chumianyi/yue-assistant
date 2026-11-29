@@ -32,13 +32,13 @@ class TtsManager @Inject constructor(
 
     /** 播报文字（自动播报开关打开时被调用） */
     fun speak(text: String) {
-        if (!prefs.getOnce(SettingsDataStore.Keys.AUTO_TTS, true)) return
         val cleaned = cleanForSpeech(text)
         if (cleaned.isBlank()) return
         // 打断上一次播报：新内容到来时立即停止当前播放
         stop()
         currentJob?.cancel()
         currentJob = scope.launch {
+            if (!prefs.getOnce(SettingsDataStore.Keys.AUTO_TTS, true)) return@launch
             val lowMem = prefs.getOnce(SettingsDataStore.Keys.AUTO_LOW_MEM, false)
             val speed = prefs.getOnce(SettingsDataStore.Keys.TTS_RATE, 1.0f)
             try {

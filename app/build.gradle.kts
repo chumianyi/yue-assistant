@@ -22,7 +22,10 @@ android {
 
         // 低内存设备支持：启用分包与资源收缩
         multiDexEnabled = true
-        renderscriptTargetApi = 31
+        // Chaquopy 需要显式 abiFilters（Python 解释器为原生组件）
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
     }
 
     buildTypes {
@@ -44,7 +47,13 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
-        freeCompilerArgs = listOf("-opt-in=kotlin.RequiresOptIn", "-Xjvm-default=all")
+        freeCompilerArgs = listOf(
+            "-opt-in=kotlin.RequiresOptIn",
+            "-Xjvm-default=all",
+            "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+            "-opt-in=androidx.compose.material.ExperimentalMaterialApi",
+            "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi"
+        )
     }
     buildFeatures {
         compose = true
@@ -71,29 +80,18 @@ android {
     }
 
     // Chaquopy Python 核心配置（离线打包，无需自建服务器）
-    python {
-        version = "3.11"
-        buildPython("python") {
-            pip {
-                // 智能体核心业务逻辑为纯标准库实现，无强制第三方依赖
-                // 可选依赖按需安装（不影响基础功能）
-                install("requests")
-            }
-        }
-        // 仅打包核心纯 Python 代码
-        pyc {
-            src = true
+    // 注意：Kotlin DSL 必须使用 chaquopy{} 块（旧的 python{} DSL 仅 Groovy 可用）
+    chaquopy {
+        defaultConfig {
+            // 必须与 workflow 中 setup-python 安装的版本一致
+            version = "3.11"
+            buildPython("python3.11")
+            // 智能体核心业务逻辑为纯标准库实现，无第三方依赖，无需 pip 安装
         }
     }
 
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = true
-        }
-    }
+    // 使用 ndk.abiFilters 统一打包为单个 APK（Chaquopy 推荐做法）。
+    // 低内存设备适配由运行时 MemoryGuard 完成，无需分架构 APK。
 }
 
 dependencies {

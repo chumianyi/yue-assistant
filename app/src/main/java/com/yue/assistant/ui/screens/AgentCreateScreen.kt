@@ -1,4 +1,6 @@
 package com.yue.assistant.ui.screens
+import coil.request.ImageRequest
+import com.yue.assistant.ui.components.NeoIconButton
 
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -95,7 +97,7 @@ fun AgentCreateScreen(navController: NavController, vm: AgentCreateViewModel = h
                 .background(NeoColors.Primary.copy(alpha = 0.15f)), Alignment.Center) {
                 if (cutoutResult != null) Image(cutoutResult!!.asImageBitmap(), null, Modifier.fillMaxSize().clip(CircleShape))
                 else if (avatarPath != null && File(avatarPath!!).exists())
-                    coil.compose.AsyncImage(coil.compose.AsyncImageRequest.Builder(context).data(File(avatarPath!!)).build(),
+                    coil.compose.AsyncImage(coil.request.ImageRequest.Builder(context).data(File(avatarPath!!)).build(),
                         null, Modifier.fillMaxSize().clip(CircleShape))
                 else Icon(Icons.Default.AddAPhoto, null, tint = NeoColors.Primary, modifier = Modifier.size(40.dp))
             }

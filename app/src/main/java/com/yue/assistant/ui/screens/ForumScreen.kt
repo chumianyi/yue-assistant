@@ -1,4 +1,6 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.foundation.background
+import androidx.compose.ui.Alignment
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult

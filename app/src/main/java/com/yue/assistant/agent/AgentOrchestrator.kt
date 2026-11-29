@@ -6,6 +6,7 @@ import com.yue.assistant.core.Result
 import com.yue.assistant.data.repository.*
 import com.yue.assistant.util.AppLogger
 import kotlinx.coroutines.*
+import kotlinx.coroutines.currentCoroutineContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -39,9 +40,9 @@ class AgentOrchestrator @Inject constructor(
 
     /** 单个智能体后台自主思考：周期性复盘、可主动发起对其他智能体的交流 */
     private suspend fun autonomousLoop(agentId: String) {
-        while (isActive) {
+        while (currentCoroutineContext().isActive) {
             delay(15 * 60 * 1000L) // 每 15 分钟思考一次，低消耗
-            if (!isActive) break
+            if (!currentCoroutineContext().isActive) break
             try {
                 // 复盘最近记忆，生成一条内部思考写入交互记忆
                 val recent = memoryRepo.recent(agentId, 5)

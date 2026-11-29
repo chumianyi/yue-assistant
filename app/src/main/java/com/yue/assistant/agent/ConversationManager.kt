@@ -61,10 +61,10 @@ class ConversationManager @Inject constructor(
             logger.i(AppLogger.CAT_AGENT, "中断会话 $sessionId 的上一轮生成", agentId = agentId)
         }
         aiProvider.cancelCurrent()
-        chatRepo.interrupt(sessionId)
 
-        // 2. 保存用户消息
+        // 2. 中断旧会话 + 保存用户消息（interrupt 为 suspend，需在协程内调用）
         scope.launch {
+            chatRepo.interrupt(sessionId)
             chatRepo.add(ChatMessageEntity(sessionId = sessionId, agentId = agentId, role = Constants.ROLE_USER, content = text))
             chatRepo.touchSession(sessionId)
 

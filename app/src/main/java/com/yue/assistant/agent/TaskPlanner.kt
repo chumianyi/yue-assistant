@@ -47,7 +47,7 @@ class TaskPlanner @Inject constructor(private val taskRepo: TaskRepository) {
     suspend fun applyLlmSteps(taskId: Long, stepsJson: String): Boolean = try {
         val list: List<String> = gson.fromJson(stepsJson, object : TypeToken<List<String>>() {}.type)
         if (list.isEmpty()) false else {
-            taskRepo.saveSteps(list.mapIndexed { idx, desc -> TaskStepEntity(taskId, idx, desc) })
+            taskRepo.saveSteps(list.mapIndexed { idx, desc -> TaskStepEntity(taskId = taskId, stepIndex = idx, description = desc) })
             true
         }
     } catch (e: Exception) { false }

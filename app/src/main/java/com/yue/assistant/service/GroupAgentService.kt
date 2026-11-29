@@ -51,7 +51,7 @@ class GroupAgentService : Service() {
                             groupRepo.addMessage(com.yue.assistant.data.db.entity.GroupMessageEntity(
                                 groupId = group.id, senderId = speaker.memberId, senderType = "agent", content = seed
                             ))
-                            groupRepo.touchAutoChat(group.id, now)
+                            groupRepo.touchAutoChat(group.id)
                             logger.i(AppLogger.CAT_AGENT, "群 ${group.name} AI 自主发言", agentId = speaker.memberId)
                         }
                     }

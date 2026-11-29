@@ -1,4 +1,6 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.foundation.background
+import com.yue.assistant.ui.components.NeoIconButton
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -33,6 +35,13 @@ class SettingsViewModel @Inject constructor(
         val r = localModel.importModel(uri, name)
         onDone(if (r is com.yue.assistant.core.Result.Success) "模型已导入：${r.data.name}" else "导入失败")
     }
+
+    /** 非 suspend 包装：供 UI 回调直接调用 */
+    fun setBoolean(key: androidx.datastore.preferences.core.Preferences.Key<Boolean>, value: Boolean) =
+        viewModelScope.launch { prefs.setBoolean(key, value) }
+
+    fun setString(key: androidx.datastore.preferences.core.Preferences.Key<String>, value: String) =
+        viewModelScope.launch { prefs.setString(key, value) }
 }
 
 /** 设置页：主题、语音、低内存、日志、自省、Bing Key、本地模型导入等 */
@@ -67,15 +76,15 @@ fun SettingsScreen(navController: NavController, vm: SettingsViewModel = hiltVie
                         style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
                 }
             }
-            SettingSwitch("自动语音播报", "智能体回复自动用本地TTS朗读", autoTts) { vm.prefs.setBoolean(SettingsDataStore.Keys.AUTO_TTS, it) }
-            SettingSwitch("本地日志记录", "记录Agent动作、API与文件操作", logEnabled) { vm.prefs.setBoolean(SettingsDataStore.Keys.LOG_ENABLED, it) }
-            SettingSwitch("定时后台自省", "整理记忆库、剔除冗余、压缩空间", autoIntrospection) { vm.prefs.setBoolean(SettingsDataStore.Keys.AUTO_INTROSPECTION, it) }
-            SettingSwitch("低内存自动降级", "2GB运存设备自动关闭高消耗模块", autoLowMem) { vm.prefs.setBoolean(SettingsDataStore.Keys.AUTO_LOW_MEM, it) }
-            SettingSwitch("论坛后台运行", "进程清除后论坛任务仍执行", forumBg) { vm.prefs.setBoolean(SettingsDataStore.Keys.FORUM_BG_RUN, it) }
-            SettingSwitch("群聊后台运行", "进程清除后群Agent仍发言", groupBg) { vm.prefs.setBoolean(SettingsDataStore.Keys.GROUP_BG_RUN, it) }
-            SettingSwitch("屏幕读取能力", "授权后可读取屏幕与执行触控", screenRead) { vm.prefs.setBoolean(SettingsDataStore.Keys.AUTO_SCREEN_READ, it) }
+            SettingSwitch("自动语音播报", "智能体回复自动用本地TTS朗读", autoTts) { vm.setBoolean(SettingsDataStore.Keys.AUTO_TTS, it) }
+            SettingSwitch("本地日志记录", "记录Agent动作、API与文件操作", logEnabled) { vm.setBoolean(SettingsDataStore.Keys.LOG_ENABLED, it) }
+            SettingSwitch("定时后台自省", "整理记忆库、剔除冗余、压缩空间", autoIntrospection) { vm.setBoolean(SettingsDataStore.Keys.AUTO_INTROSPECTION, it) }
+            SettingSwitch("低内存自动降级", "2GB运存设备自动关闭高消耗模块", autoLowMem) { vm.setBoolean(SettingsDataStore.Keys.AUTO_LOW_MEM, it) }
+            SettingSwitch("论坛后台运行", "进程清除后论坛任务仍执行", forumBg) { vm.setBoolean(SettingsDataStore.Keys.FORUM_BG_RUN, it) }
+            SettingSwitch("群聊后台运行", "进程清除后群Agent仍发言", groupBg) { vm.setBoolean(SettingsDataStore.Keys.GROUP_BG_RUN, it) }
+            SettingSwitch("屏幕读取能力", "授权后可读取屏幕与执行触控", screenRead) { vm.setBoolean(SettingsDataStore.Keys.AUTO_SCREEN_READ, it) }
             Spacer(Modifier.height(10.dp))
-            NeoListItem(Icons.Default.Permissions, "高危操作权限", "查看与管理已授权的操作", { navController.navigate("permissions") })
+            NeoListItem(Icons.Default.Security, "高危操作权限", "查看与管理已授权的操作", { navController.navigate("permissions") })
             Spacer(Modifier.height(10.dp))
             NeoListItem(Icons.Default.School, "新手引导", "重新查看完整教程", { navController.navigate("onboarding") })
             Spacer(Modifier.height(16.dp))
@@ -84,7 +93,7 @@ fun SettingsScreen(navController: NavController, vm: SettingsViewModel = hiltVie
             androidx.compose.foundation.text.BasicTextField(value = keyInput, onValueChange = { keyInput = it }, singleLine = true,
                 textStyle = MaterialTheme.typography.bodyMedium.copy(color = NeoColors.TextPrimary),
                 modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp)).padding(12.dp))
-            Button(onClick = { vm.prefs.setString(SettingsDataStore.Keys.BING_SUBSCRIPTION_KEY, keyInput); msg = "Bing Key 已保存" }, Modifier.padding(top = 8.dp)) { Text("保存 Key") }
+            Button(onClick = { vm.setString(SettingsDataStore.Keys.BING_SUBSCRIPTION_KEY, keyInput); msg = "Bing Key 已保存" }, Modifier.padding(top = 8.dp)) { Text("保存 Key") }
             Spacer(Modifier.height(16.dp))
             Text("内置离线语音（开箱即用）", style = MaterialTheme.typography.titleMedium, color = NeoColors.Primary)
             Spacer(Modifier.height(6.dp))

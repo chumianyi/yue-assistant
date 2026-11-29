@@ -118,10 +118,9 @@ class AsrManager @Inject constructor(
         val count = bytes.size / 2
         if (count == 0) return FloatArray(0)
         val out = FloatArray(count)
-        ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).use { buf ->
-            for (i in 0 until count) {
-                out[i] = buf.short / 32768f
-            }
+        val buf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        for (i in 0 until count) {
+            out[i] = buf.short / 32768f
         }
         return out
     }

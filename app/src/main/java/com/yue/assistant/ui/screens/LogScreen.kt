@@ -1,4 +1,7 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.foundation.background
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Divider
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -47,7 +50,7 @@ fun LogScreen(navController: NavController, vm: LogViewModel = hiltViewModel()) 
                         style = MaterialTheme.typography.labelSmall,
                         color = if (log.level == "E") NeoColors.Error else NeoColors.TextPrimary)
                 }
-                HorizontalDivider(color = NeoColors.DarkShadow.copy(alpha = 0.2f))
+                Divider(color = NeoColors.DarkShadow.copy(alpha = 0.2f))
             }
         }
     }

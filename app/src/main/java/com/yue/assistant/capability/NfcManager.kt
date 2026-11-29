@@ -8,6 +8,7 @@ import android.nfc.NdefRecord
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.Ndef
+import android.annotation.SuppressLint
 import android.os.Build
 import android.os.Parcelable
 import com.yue.assistant.agent.PermissionGuard
@@ -40,8 +41,7 @@ class NfcManager @Inject constructor(
         val intent = Intent(activity, activity.javaClass).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val pi = android.app.PendingIntent.getActivity(activity, 0, intent,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) android.app.PendingIntent.FLAG_MUTABLE else 0)
-        val filters = arrayOf<Intent.FilterSpecification>()
-        adapter?.enableForegroundDispatch(activity, pi, filters, null)
+        adapter?.enableForegroundDispatch(activity, pi, null, null)
     }
 
     fun disableForegroundDispatch(activity: Activity) { adapter?.disableForegroundDispatch(activity) }
@@ -55,7 +55,7 @@ class NfcManager @Inject constructor(
             ndef.close()
             if (payload.isNullOrBlank()) return Result.Failure(IllegalStateException("标签内容为空"))
             // 本地核验：查询票证数据库
-            val ticket = miscRepo.ticketByNfcPayload(payload)
+            val ticket = miscRepo.ticketByNfc(payload)
             val result = if (ticket != null) "核验通过：${ticket.title}（${ticket.passenger ?: ""}）" else "未在本机找到对应票证：$payload"
             logger.i(AppLogger.CAT_SYSTEM, "NFC 核验：$result")
             Result.Success(result)

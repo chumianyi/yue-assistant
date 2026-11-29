@@ -4,6 +4,7 @@ import com.yue.assistant.core.AppEvent
 import com.yue.assistant.core.Constants
 import com.yue.assistant.data.prefs.SettingsDataStore
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex

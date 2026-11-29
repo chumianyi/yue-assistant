@@ -1,4 +1,5 @@
 package com.yue.assistant.ui.screens
+import androidx.compose.foundation.background
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -51,7 +52,7 @@ fun GroupChatScreen(navController: NavController, groupId: String, vm: GroupView
                 Text("公告：${group!!.announcement}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
             }
         }
-        LazyColumn(state = listState, Modifier.weight(1f).padding(horizontal = 16.dp)) {
+        LazyColumn(modifier = Modifier.weight(1f).padding(horizontal = 16.dp), state = listState) {
             items(messages, key = { it.id }) { m -> GroupMessageItem(m, vm, isAdmin) }
         }
         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = androidx.compose.ui.Alignment.Bottom) {
