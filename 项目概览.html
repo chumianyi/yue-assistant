@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUE助理 · 项目概览</title>
+<style>
+  :root{
+    --bg:#eef1f6; --card:#ffffff; --primary:#6c7aff; --accent:#ff8fa3;
+    --text:#3a3f4a; --sub:#858c9b; --shadow:#c9ced8; --light:#ffffff; --ok:#4caf88;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:32px 18px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .hero{text-align:center;padding:40px 20px 30px}
+  .logo{width:88px;height:88px;border-radius:28px;background:linear-gradient(145deg,#7d8bff,#5a68e8);box-shadow:10px 10px 24px var(--shadow),-10px -10px 24px #fff;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;margin:0 auto 20px;font-weight:700}
+  .hero h1{font-size:34px;letter-spacing:1px;color:#5a68e8}
+  .hero p{color:var(--sub);margin-top:8px;font-size:15px}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .badge{background:var(--card);border-radius:20px;padding:8px 16px;font-size:13px;box-shadow:5px 5px 14px var(--shadow),-5px -5px 14px #fff;color:#5a68e8;font-weight:600}
+  .privacy{background:linear-gradient(135deg,#6c7aff,#8b7aff);color:#fff;border-radius:24px;padding:26px 30px;margin:26px 0;box-shadow:10px 10px 26px rgba(108,122,255,.3)}
+  .privacy h2{font-size:20px;margin-bottom:12px}
+  .privacy p{opacity:.95;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+  .card{background:var(--card);border-radius:22px;padding:24px;box-shadow:7px 7px 18px var(--shadow),-7px -7px 18px #fff}
+  .card h3{font-size:17px;color:#5a68e8;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card ul{list-style:none}
+  .card li{padding:6px 0 6px 22px;position:relative;font-size:14px;color:#555b68}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:30px 0}
+  .stat{background:var(--card);border-radius:18px;padding:18px 24px;text-align:center;box-shadow:5px 5px 14px var(--shadow),-5px -5px 14px #fff;min-width:120px}
+  .stat b{display:block;font-size:26px;color:#5a68e8}
+  .stat span{font-size:12px;color:var(--sub)}
+  .foot{text-align:center;color:var(--sub);font-size:13px;margin-top:30px;padding-top:20px;border-top:1px solid #dfe3ea}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">Y</div>
+    <h1>YUE 助理</h1>
+    <p>主打长期情感陪伴的本地 AI 智能体助手 · 内置温柔人设「小C」</p>
+    <div class="badges">
+      <span class="badge">Kotlin + Jetpack Compose</span>
+      <span class="badge">Python 智能体核心</span>
+      <span class="badge">Android 12+ / 2GB RAM</span>
+      <span class="badge">Neumorphism 拟物主题</span>
+    </div>
+  </div>
+
+  <div class="privacy">
+    <h2>隐私优先 · 无自建服务器</h2>
+    <p>全部对话记录、智能体档案、记忆库、图片缓存、本地配置、论坛与群聊数据均保存在手机本地。不会自动上传任何隐私数据。跨设备迁移仅走 NFC / 蓝牙 / WiFi 点对点直传，不经服务器中转。语音采集识别全程本地运算。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>110+</b><span>Kotlin 源文件</span></div>
+    <div class="stat"><b>24</b><span>Room 数据表</span></div>
+    <div class="stat"><b>21</b><span>功能页面</span></div>
+    <div class="stat"><b>8</b><span>Python 核心模块</span></div>
+    <div class="stat"><b>3</b><span>后台服务</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🧠 Agent 核心</h3>
+      <ul>
+        <li>对话打断合并、多消息输出</li>
+        <li>四类记忆（短期/长期/事件/交互）</li>
+        <li>变量记忆与情绪模拟</li>
+        <li>复杂需求任务拆解与持久队列</li>
+        <li>高危操作权限校验弹窗</li>
+        <li>定时后台自省与记忆压缩</li>
+        <li>多智能体并行与互相通信</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🤖 AI 能力</h3>
+      <ul>
+        <li>LLM/图像/搜索 API 独立隔离配置</li>
+        <li>自定义请求头/体、超时、采样参数</li>
+        <li>API 连通性一键测试</li>
+        <li>Bing 联网搜索 + 本地缓存</li>
+        <li>本地 TTS 播报（可关闭）</li>
+        <li>本地 ASR 语音输入</li>
+        <li>GGUF 本地模型可选入口</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📱 设备能力</h3>
+      <ul>
+        <li>屏幕读取与点击/长按/滑动/缩放</li>
+        <li>文件增删改移复制（授权范围内）</li>
+        <li>蓝牙外设控制（点对点）</li>
+        <li>NFC 票证核验与写入</li>
+        <li>本地 NapCat QQ 协议对接</li>
+        <li>自定义 Skill 本地解析执行</li>
+        <li>绿幕抠图本地算法</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>👥 论坛与聊群</h3>
+      <ul>
+        <li>发帖/图片/评论/点赞/转发</li>
+        <li>AI 与人类均可参与互动</li>
+        <li>论坛后台持续运行</li>
+        <li>AI 群自主闲聊、艾特、引用</li>
+        <li>群主/管理员权限与群公告</li>
+        <li>全部数据本地持久化</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔄 凝聚同步与数据</h3>
+      <ul>
+        <li>NFC / 蓝牙 / WiFi 三种点对点同步</li>
+        <li>断点续传与同步结果报告</li>
+        <li>单智能体数据包导入导出</li>
+        <li>电子票证 NFC 核验</li>
+        <li>系统原生闹钟 + 定时提醒</li>
+        <li>完整数据库备份与恢复</li>
+        <li>本地日志查看与清空</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎨 界面与体验</h3>
+      <ul>
+        <li>Neumorphism 拟物化主题</li>
+        <li>Miuix 风格分步新手引导</li>
+        <li>首次免责声明勾选同意</li>
+        <li>精致阴影/圆角/转场动画</li>
+        <li>按压回弹与触控反馈</li>
+        <li>智能体主页主题背景/帧动画</li>
+        <li>2GB 低运存自动降级</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    作者联系邮箱：chu-mian@foxmail.com &nbsp;·&nbsp; 全部 UI 与业务逻辑在客户端本地完成，无服务器下发页面资源
+  </div>
+</div>
+</body>
+</html>

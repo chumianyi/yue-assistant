@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YUE助理</string>
+    <string name="notification_channel_agent">智能体后台</string>
+    <string name="notification_channel_reminder">提醒</string>
+    <string name="notification_channel_forum">论坛</string>
+    <string name="default_agent_name">小C</string>
+    <string name="author_email">chu-mian@foxmail.com</string>
+</resources>
