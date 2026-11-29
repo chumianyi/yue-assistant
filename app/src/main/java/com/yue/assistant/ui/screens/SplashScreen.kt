@@ -21,7 +21,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun SplashScreen(navController: NavController) {
     val infinite = rememberInfiniteTransition()
-    val alpha by infinite.animateFloat(0.6f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse))
+    val alphaValue by infinite.animateFloat(0.6f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse))
     val scale by animateFloatAsState(1f, tween(800))
     LaunchedEffect(Unit) { delay(1400); navController.navigate("disclaimer") { popUpTo("splash") { inclusive = true } } }
 
@@ -41,7 +41,7 @@ fun SplashScreen(navController: NavController) {
             Spacer(Modifier.height(8.dp))
             androidx.compose.material3.Text("你的专属长期陪伴 · 全部数据仅存本机", style = MaterialTheme.typography.bodyMedium,
                 color = NeoColors.TextSecondary, textAlign = TextAlign.Center,
-                modifier = Modifier.then(androidx.compose.ui.draw.alpha(alpha)))
+                modifier = Modifier.alpha(alphaValue))
         }
     }
 }

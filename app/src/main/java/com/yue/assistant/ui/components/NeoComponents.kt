@@ -52,7 +52,7 @@ fun NeoButton(
             .shadow(if (enabled) 6.dp else 2.dp, RoundedCornerShape(NeoRadius.Medium))
             .clip(RoundedCornerShape(NeoRadius.Medium))
             .background(if (enabled) containerColor else containerColor.copy(alpha = 0.5f))
-            .clickable(interaction = interaction, indication = null) { if (enabled) onClick() }
+            .clickable(interactionSource = interaction, indication = null) { if (enabled) onClick() }
             .padding(horizontal = 20.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -82,7 +82,7 @@ fun NeoIconButton(
             .shadow(5.dp, CircleShape)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
-            .clickable(interaction = interaction, indication = null) { onClick() },
+            .clickable(interactionSource = interaction, indication = null) { onClick() },
         contentAlignment = Alignment.Center
     ) { Icon(icon, description, tint = tint, modifier = Modifier.size(22.dp)) }
 }
@@ -101,7 +101,7 @@ fun NeoCard(
         modifier = modifier
             .scale(scale)
             .neoRaised()
-            .then(if (onClick != null) Modifier.clickable(interaction = interaction, indication = null) { onClick() } else Modifier)
+            .then(if (onClick != null) Modifier.clickable(interactionSource = interaction, indication = null) { onClick() } else Modifier)
             .padding(16.dp),
         content = content
     )
@@ -123,7 +123,7 @@ fun NeoSwitch(
             .clip(RoundedCornerShape(14.dp))
             .background(trackColor)
             .border(1.dp, NeoColors.DarkShadow.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
-            .clickable(interaction = interaction, indication = null) { onCheckedChange(!checked) }
+            .clickable(interactionSource = interaction, indication = null) { onCheckedChange(!checked) }
             .padding(2.dp),
         contentAlignment = Alignment.CenterStart
     ) {
