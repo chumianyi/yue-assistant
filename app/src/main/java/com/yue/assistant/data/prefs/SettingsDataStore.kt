@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "yue_settings")
@@ -69,11 +70,8 @@ class SettingsDataStore(private val context: Context) {
     fun getLong(key: Preferences.Key<Long>, default: Long = 0L): Flow<Long> =
         ds.data.map { it[key] ?: default }
 
-    suspend fun <T> getOnce(key: Preferences.Key<T>, default: T): T {
-        var result = default
-        ds.data.collect { result = it[key] ?: default }
-        return result
-    }
+    suspend fun <T> getOnce(key: Preferences.Key<T>, default: T): T =
+        ds.data.map { it[key] ?: default }.first()
 
     suspend fun clearAll() { ds.edit { it.clear() } }
 }
