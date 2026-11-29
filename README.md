@@ -99,7 +99,13 @@ YueAssistant/
    - 下载 sherpa-onnx v2.0.3 引擎 AAR（Apache-2.0）到 `app/libs/`；
    - 下载 SenseVoice int8 中文 ASR 模型与 VITS 中文 TTS 模型，解压摆放到 `app/src/main/assets/sherpa/`；
    - 编译 `assembleDebug`，产出单个 APK（含 arm64-v8a / armeabi-v7a / x86_64）。
-4. 编译成功后，在 Actions 运行的 Artifacts 中下载 `YueAssistant-debug` APK 安装即可。
+4. 编译成功后，APK 会自动发布到本仓库的 **Releases**（tag：`yue-assistant-latest`），直接下载 `app-debug.apk` 安装即可。仓库地址：`https://github.com/chumianyi/yue-assistant`。
+
+> **已编译产物（可直接下载安装）**：
+> - GitHub Release：https://github.com/chumianyi/yue-assistant/releases/tag/yue-assistant-latest
+> - APK 直链：https://github.com/chumianyi/yue-assistant/releases/download/yue-assistant-latest/app-debug.apk
+> - 云端编译记录（GitHub Actions，状态 success）：https://github.com/chumianyi/yue-assistant/actions/runs/46224000372
+> - APK 约 532 MB，内含 sherpa-onnx 引擎（arm64-v8a / armeabi-v7a / x86_64 的 JNI so）、SenseVoice int8 ASR 模型、VITS 中文 TTS 模型与 Python 解释器，开箱即用、无需用户导入模型、不依赖系统兜底。
 
 本地构建（可选）：需 Android Studio Hedgehog+、SDK 34、JDK 17，并先按 `.github/workflows/build.yml` 中的步骤手动下载 AAR 与模型到对应目录，再执行 `./gradlew assembleDebug`。
 
