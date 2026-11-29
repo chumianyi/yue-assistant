@@ -3,8 +3,8 @@ package com.yue.assistant
 import android.app.Application
 import android.content.ComponentName
 import android.content.pm.PackageManager
+import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import androidx.work.WorkManager
 import com.yue.assistant.core.AppEvent
 import com.yue.assistant.data.repository.MiscRepository
 import com.yue.assistant.service.BootReceiver
@@ -21,7 +21,7 @@ import javax.inject.Inject
 class YueApplication : Application(), Configuration.Provider {
     @Inject lateinit var logger: AppLogger
     @Inject lateinit var miscRepository: MiscRepository
-    @Inject lateinit var workerConfiguration: Configuration
+    @Inject lateinit var workerFactory: HiltWorkerFactory
 
     val appScope = CoroutineScope(SupervisorJob())
 
@@ -35,7 +35,6 @@ class YueApplication : Application(), Configuration.Provider {
         super.onCreate()
         instance = this
         logger.bindRepository { miscRepository }
-        WorkManager.initialize(this, workerConfiguration)
         logger.i(AppLogger.CAT_SYSTEM, "YUE助理启动，全部数据本地存储，无自建服务器")
         ensureBootReceiver()
     }
@@ -45,5 +44,9 @@ class YueApplication : Application(), Configuration.Provider {
         packageManager.setComponentEnabledSetting(cn, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
     }
 
-    override val workManagerConfiguration: Configuration get() = workerConfiguration
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .setMinimumLoggingLevel(android.util.Log.INFO)
+            .build()
 }

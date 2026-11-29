@@ -11,7 +11,9 @@ import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import android.content.Context
 import javax.inject.Singleton
 
 /**
@@ -31,8 +33,8 @@ abstract class BindingModule {
 @InstallIn(SingletonComponent::class)
 object SupplementaryModule {
     @Provides @Singleton
-    fun provideNotificationHelper(ctx: android.content.Context): NotificationHelper = NotificationHelper(ctx)
+    fun provideNotificationHelper(@ApplicationContext ctx: Context): NotificationHelper = NotificationHelper(ctx)
 
     @Provides @Singleton
-    fun provideAlarmScheduler(ctx: android.content.Context): AlarmScheduler = AlarmScheduler(ctx)
+    fun provideAlarmScheduler(@ApplicationContext ctx: Context): AlarmScheduler = AlarmScheduler(ctx)
 }
